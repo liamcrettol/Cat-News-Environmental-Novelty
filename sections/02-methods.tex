@@ -1,0 +1,54 @@
+\section{Methods}\label{methods}
+
+
+
+\subsection{Study sites and variables}\label{study-sites-and-variables}
+
+
+
+The Action Plan identified 10 sites surveyed in 2010--2012 and five additional sites assessed in 2020--2021 \autocite{jhala2021actionplan}. I analysed those 15 sites and three additional areas: Mukundra Hills National Park, Darrah Wildlife Sanctuary, and Durgavati Wildlife Sanctuary. I included Durgavati because it and Nauradehi form part of Veerangana Durgavati Tiger Reserve, and calculated scores for each sanctuary separately (Fig.~\ref{fig:sites}). The boundaries came from OpenStreetMap and the World Database on Protected Areas \autocite{osm2026,unepwcmc2026wdpa}. I had to digitise the Shahgarh boundary from georeferencing the Action Plan's map since I could not find it available anywhere publicly. The Kuno polygon used in this analysis covered about 395 km\textsuperscript{2}, smaller than the officially notified park area of 748.8 km\textsuperscript{2} \autocite{mpfd2022kaar}.
+
+
+
+I used six of the plan's seven variables that their model used. BIO5, maximum temperature of the warmest month in °C; BIO6, minimum temperature of the coldest month in °C; BIO12, annual precipitation in mm; and elevation in m. WorldClim 2.1 gave those four variables \autocite{fick2017worldclim}. The global human modification index, gHM, is on a scale of 0 to 1 \autocite{kennedy2019managing}, based on how people have impacted the land \autocite{kennedy2020ghm}. The Global Aridity Index measures how dry a place is, with the higher value indicating a wetter place \autocite{zomer2022version3,zomer2025aridity}. gHM and aridity were on a slightly different grid than WorldClim. I shifted them onto the grid that WorldClim is on so that each 1 km cell has all six values. This was done with a bilinear method, meaning each new value is a weighted average of the four nearest original cells.
+
+
+
+\subsection{Cheetah records}\label{cheetah-records}
+
+
+
+I used the public part of Weise data, which I treat as the source data for the model \autocite{weise2017distribution,weise2018data}, as well as a second set of data to cover more of the range that the source data doesn't. In the source records, it covers southern Africa, with 8,988 records that had location data. After thinning the records, which included keeping only one sighting per 10 km square, I was left with 773 records. 772 of which had values for all six variables.
+
+
+
+For the second data set, I used records from the Global Biodiversity Information Facility to fill in the rest of the range as best as I could \autocite{gbif2026derived,crettol2026gbifthinned}. The search returned 9,053 records. I retained records from 1970 onwards outside India and southern Africa. I excluded records with reported coordinate uncertainty above 10 km, retained records with no uncertainty reported, and thinned the records to one per cell (about 11 km). After the additional exclusions from Benin and Kenya, 89 records remained, of which 84 had values for all six variables.
+
+
+
+\subsection{Suitability models}\label{suitability-models}
+
+
+
+I used Maxnet \autocite{phillips2017opening}, the R version of MaxEnt (which is most similar to what the Action Plan authors used). I had it set at default settings for limiting overfitting (regularisation).
+
+
+
+This included BIO5, BIO6, elevation, gHM and aridity. I dropped BIO12 because it aligned very closely with aridity (r = 0.98), following the usual rule of dropping any pair of variables above 0.7 \autocite{dormann2013collinearity}.
+
+
+
+70\% of the records were used to build the model, while the other 30\% were used to test the model with records picked at random. The model compared cheetah locations against random ``pseudo-background'' locations, to learn what makes cheetah locations different than the pseudo ones. From the source model, 540 of the 772 source records were used. 8,830 pseudo locations from 10 southern African countries. The main range-wide analysis excluded 11 records from Benin and four Kenyan records whose coordinates fell at least 14 km outside the protected areas they named, making them unreliable at the 1 km grid scale. The 856 retained records were split into 598 for training and 258 for testing. The range-wide model used 7,858 background locations across 15 countries (Supporting Online Material Table T2).
+
+
+
+\subsection{Environmental novelty}\label{environmental-novelty}
+
+
+
+MESS is a value calculated from the question of ``Is this place inside the range that the occurrence data shows?''. It checks each variable then takes the worst one inside that 1 km cell. A positive value means that the variable falls inside a range that the occurrence data shows. A more negative value means further away from the occurrence data \autocite{elith2010art}. This was only compared next to the occurrence data, not the pseudo values.
+
+
+
+A separate, simpler check was against the middle 90\% of the records (5th and 95th percentile).
+

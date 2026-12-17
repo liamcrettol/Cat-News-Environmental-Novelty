@@ -1,0 +1,82 @@
+\documentclass[10pt,a4paper,twoside]{article}
+% CAT NEWS PRINT-SIZE PREVIEW. This is not the journal's submission template.
+% Mean of facing-page side margins matches the measured 506.8 bp text width.
+\usepackage[a4paper,inner=14.2mm,outer=17.0mm,top=22.6mm,bottom=19.0mm,footskip=10.0mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage[scale=1,condensed]{tgheros}
+\usepackage{tgschola}
+\usepackage{multicol,graphicx,booktabs,tabularx,array,caption,xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=authoryear,backend=biber,maxcitenames=2,mincitenames=1,maxbibnames=10,minbibnames=6,
+  giveninits=true,uniquename=false,uniquelist=false,sorting=nyt,dashed=false,
+  isbn=false,eprint=false,url=true,doi=true]{biblatex}
+\addbibresource{references.bib}
+\DeclareDelimFormat{nameyeardelim}{\addspace}
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{author}{family-given}
+\renewcommand{\bibfont}{\fontsize{9bp}{11.1bp}\selectfont}
+\setlength{\bibitemsep}{2bp}
+\setlength{\bibhang}{6bp}
+\urlstyle{same}
+\hypersetup{pdftitle={Environmental novelty and predicted habitat suitability at cheetah reintroduction sites in India},pdfauthor={Liam Crettol}}
+\setlength{\columnsep}{4.23mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3bp plus 1bp minus .5bp}
+\setlength{\multicolsep}{6bp plus 1bp minus 1bp}
+\setlength{\textfloatsep}{9bp plus 2bp minus 2bp}
+\setlength{\dbltextfloatsep}{9bp plus 2bp minus 2bp}
+\renewcommand{\topfraction}{.80}
+\renewcommand{\dbltopfraction}{.80}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\dblfloatpagefraction}{.67}
+\setlength{\emergencystretch}{1.1em}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4bp}
+\captionsetup[figure]{name=Fig.}
+\renewcommand{\familydefault}{\sfdefault}
+% Univers Condensed Light is the printed face. TeX Gyre Heros Condensed is a portable
+% substitute; no proprietary font is bundled.
+\newcommand{\catbody}{\sffamily\selectfont\fontsize{10bp}{12.5bp}\selectfont}
+\newcommand{\catsmall}{\fontsize{9bp}{11.1bp}\selectfont}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{8bp}{2.5bp}{\sffamily\bfseries\fontsize{10bp}{12.5bp}\selectfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{5bp}{1.5bp}{\sffamily\bfseries\itshape\fontsize{10bp}{12.5bp}\selectfont}}
+% \newcommand{\ps@catpreview}{%
+%   \let\@mkboth\@gobbletwo
+%   \def\@oddhead{}\def\@evenhead{}%
+%   \def\@oddfoot{\normalfont\catsmall Cat News format preview\hfil\thepage}%
+%   \def\@evenfoot{\normalfont\catsmall\thepage\hfil Cat News format preview}}
+\makeatother
+\pagestyle{plain}
+\setcounter{secnumdepth}{0}
+\setlength{\headheight}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\catbody
+{\sffamily\bfseries\fontsize{9bp}{11bp}\selectfont ORIGINAL CONTRIBUTION\par}
+\vspace{4bp}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\rmfamily\bfseries\fontsize{23bp}{25bp}\selectfont Environmental novelty and predicted habitat suitability at cheetah reintroduction sites in India\par}
+\vspace{4bp}
+{\sffamily\bfseries Liam Crettol\par}
+{\catsmall Department of Zoology, Weber State University\par}
+{\catsmall Correspondence: \href{mailto:liamncrettol@gmail.com}{liamncrettol@gmail.com}\par}
+{\catsmall 1415 Edvalson St., Dept. 2505, Ogden, UT 84408-2505, USA\par}
+\vspace{4bp}
+{\bfseries Abstract\par}
+\input{sections/abstract}
+\begin{multicols}{3}
+\input{sections/01-introduction}
+\input{sections/02-methods}
+\input{displays/figures}
+\input{sections/03-results}
+\input{displays/site-table}
+\input{sections/04-discussion}
+
+\end{multicols}
+\begin{multicols}{3}
+\printbibliography[heading=bibintoc,title={References}]
+\end{multicols}
+\end{document}
+

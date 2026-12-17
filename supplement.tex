@@ -1,0 +1,179 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  british,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[expansion=false]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Supporting Online Material},
+  pdfauthor={Liam Crettol},
+  pdflang={en-GB},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Supporting Online Material}
+\author{Liam Crettol}
+\date{}
+
+\begin{document}
+\maketitle
+
+Environmental novelty and predicted habitat suitability at cheetah reintroduction sites in India
+
+\textbf{SOM Table T1.} Variable Breakdown. Weight is the Action Plan's percent contribution / permutation importance. Band is the 5th to 95th percentile of the source occurrences.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Action Plan contribution / permutation (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kuno mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Central 90\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MESS
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Max temperature, warmest month (°C) & 4.1 / 1.9 & 41.8 & 27.9 to 36.2 & 0.0 & \ensuremath{-}38.1 \\
+Min temperature, coldest month (°C) & 27.5 / 19.9 & 8.0 & 1.6 to 10.4 & 29.9 & 59.8 \\
+Annual precipitation (mm) & 5.6 / 16.1 & 791 & 105 to 647 & 0.5 & 1.0 \\
+Elevation (m) & 23.1 / 23.0 & 311 & 263 to 1520 & 10.1 & 20.2 \\
+Human modification (0 to 1) & 32.1 / 19.1 & 0.334 & 0.0008 to 0.244 & 2.8 & 5.7 \\
+Aridity index (× 10,000) & 8.6 / 20.5 & 4504 & 550 to 4460 & 4.3 & 8.5 \\
+\end{longtable}
+}
+
+\textbf{SOM Table T2.} Sensitivity of the range-wide analysis to exclusions of cheetah records from Benin and Kenya. Kuno ranked first among the 18 sites in all four models. All 513 cells at Kuno had a higher BIO5, the maximum temperature of the warmest month, than any retained occurrence in each scenario.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Original & 11 excluded & All 23 excluded & \begin{tabular}[b]{@{}r@{}}11 Benin + 4 Kenya\\excluded (main model)\end{tabular} \\
+\midrule
+Benin records retained & 23 & 12 & 0 & 12 \\
+Total occurrence records & 871 & 860 & 848 & 856 \\
+Training / test records & 610 / 261 & 602 / 258 & 592 / 256 & 598 / 258 \\
+Highest BIO5 in occurrence records ($^\circ$C) & 40.1 & 39.6 & 39.4 & 39.6 \\
+Test AUC & 0.865 & 0.868 & 0.877 & 0.868 \\
+AUC for the same 256 test records & 0.871 & 0.871 & 0.877 & 0.870 \\
+Median predicted suitability at Kuno & 0.206 & 0.293 & 0.076 & 0.309 \\
+Median MESS across cells at Kuno & $-9.42$ & $-12.37$ & $-13.59$ & $-12.37$ \\
+Sites where BIO5 most often gave the lowest MESS & 16 of 18 & 17 of 18 & 17 of 18 & 17 of 18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+I first excluded 11 records from Benin. One point fell well outside its stated reserve, two shared atlas coordinates with many other species and four came from a survey with repeated spatial offsets between pairs of records. I could not corroborate four further reports outside the main northern population. I then excluded all 23 records from Benin to test how much the results depended on that country.
+
+The four Kenyan records had no reported coordinate uncertainty. The Nairobi National Park record was about 211 km outside the park; two Meru National Park records were about 14 and 30 km outside the park; and the Mount Kenya record was about 49 km outside the forest reserve and 59 km outside the national park. The three Meru and Mount Kenya records came from a literature-compiled Tana River mammal dataset and shared their coordinates with dozens of other species. I retained the other 34 Kenyan records. In the main analysis I excluded the 11 flagged Benin records and these four Kenyan records.
+
+I kept the same 7,858 background points and retained each remaining record in its original training or test set. I calculated the area under the receiver operating characteristic curve, or AUC, both for each model's test set and for the 256 test records shared by all four models. I calculated MESS using all retained occurrence records in each case.
+
+\clearpage\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.79\linewidth,height=\textheight,keepaspectratio,alt={SOM Fig. F1}]{figures/som-f1-suitability.jpg}
+\par\raggedright\medskip
+
+\textbf{SOM Fig. F1.} Predicted suitability model for India with sites overlaid. Source model (a) and range-wide (b). Site symbols locate study areas and do not indicate present-day occupancy. Map and analysis: Liam Crettol.\end{minipage}\par
+
+\vspace{5mm}\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.81\linewidth,height=\textheight,keepaspectratio,alt={SOM Fig. F2}]{figures/som-f2-kuno.jpg}
+\par\raggedright\medskip
+
+\textbf{SOM Fig. F2.} Distribution of the six environmental variables in regards to the source records. Red dashed line indicating Kuno's mean value for each variable. Figure and analysis: Liam Crettol.\end{minipage}\par
+
+\end{document}
